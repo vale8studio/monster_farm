@@ -1,0 +1,25 @@
+{
+  "//": "マンドレイク農園の色票とドット絵の質感をStudioで調整するための宣言です。",
+  "version": 1,
+  "sections": {
+    "bg": { "kind": "field", "type": "color", "label": "草地", "description": "農園全体の背景色です。", "order": 1, "required": true },
+    "soil": { "kind": "field", "type": "color", "label": "土", "description": "耕した畑と小道の基準色です。", "order": 2, "required": true },
+    "leaf": { "kind": "field", "type": "color", "label": "葉", "description": "マンドレイクと体力ゲージの基準色です。", "order": 3, "required": true },
+    "warning": { "kind": "field", "type": "color", "label": "警告色", "description": "対象区画と収穫待ちを示す赤です。", "order": 4, "required": true },
+    "paper": { "kind": "field", "type": "color", "label": "古紙", "description": "HUDとメニューの面色です。", "order": 5, "required": true },
+    "ink": { "kind": "field", "type": "color", "label": "インク", "description": "HUD文字と濃い影の色です。", "order": 6, "required": true },
+    "accent": { "kind": "field", "type": "color", "label": "作業着", "description": "主人公の服と差し色です。", "order": 7, "required": true },
+    "shade": {
+      "kind": "record", "label": "ドット絵の仕上げ", "order": 10,
+      "fields": {
+        "rim": { "type": "float", "label": "ふち光", "order": 1, "min": 0, "max": 1, "default": 1.0 },
+        "contact": { "type": "float", "label": "接地影", "order": 2, "min": 0, "max": 1, "default": 1.0 },
+        "dither": { "type": "float", "label": "ディザ", "order": 3, "min": 0, "max": 1, "default": 0.45 },
+        "grain": { "type": "float", "label": "粒", "order": 4, "min": 0, "max": 1, "default": 0.15 },
+        "grainScale": { "type": "int", "label": "粒の粗さ", "order": 5, "min": 1, "max": 4, "default": 2 },
+        "lightX": { "type": "int", "label": "光の横方向", "order": 6, "min": -1, "max": 1, "default": -1 },
+        "lightY": { "type": "int", "label": "光の縦方向", "order": 7, "min": -1, "max": 1, "default": -1 }
+      }
+    }
+  }
+}

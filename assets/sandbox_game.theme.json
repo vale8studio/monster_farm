@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "古い薬草農園の色調です。土、葉、警告色、紙、インクを変えると畑とUI全体が追随します。純黒の輪郭は使いません。",
+  "bg": "#9caf78",
+  "soil": "#684326",
+  "leaf": "#4d873f",
+  "warning": "#b23b32",
+  "paper": "#ead29f",
+  "ink": "#2f2118",
+  "accent": "#4d873f",
+  "shade": {
+    "rim": 1.0,
+    "contact": 1.0,
+    "dither": 0.45,
+    "grain": 0.15,
+    "grainScale": 2,
+    "lightX": -1,
+    "lightY": -1
+  }
+}

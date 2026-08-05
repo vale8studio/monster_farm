@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "title": "マンドレイク農園（仮）",
+  "designWidth": 480,
+  "designHeight": 300,
+  "windowWidth": 960,
+  "windowHeight": 600,
+  "windowScale": 2,
+  "clearColor": {"r": 0.066667, "g": 0.066667, "b": 0.101961},
+  "maxDeltaTime": 0.05,
+  "textures": [],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {"name": "default", "path": "assets/PixelMplus10-Regular.ttf", "fontSize": 60.0}
+  ],
+  "sounds": [],
+  "editor": {
+    "resources": [
+      {
+        "id": "theme",
+        "pattern": "assets/sandbox_game.theme.json",
+        "title": "農園の色",
+        "schema": "assets/theme.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "shader",
+        "pattern": "assets/*.shader.json",
+        "title": "地面の塗り",
+        "schema": "assets/shader.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "sprite",
+        "pattern": "assets/*.sprite.json",
+        "title": "ドット絵",
+        "schema": "assets/sprite.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "sample",
+        "pattern": "assets/sample.kind.json",
+        "title": "進行と文言",
+        "schema": "assets/sample.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "schema": "project.schema.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning"
+      }
+    ]
+  }
+}
