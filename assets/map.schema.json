@@ -1,0 +1,14 @@
+{
+  "//": "sandbox_game.map.json の形の宣言（sections 方言）。rows は農園の間取りの文字格子で、legend が 1 文字 → 役割名（barn / well / fence / stake / plot / herb_red / herb_pale / start / block）を与える。歩ける・ぶつかる・育てられるの規則はコード（World）側。",
+  "version": 1,
+  "sections": {
+    "note": { "kind": "field", "type": "text", "label": "メモ", "order": 1, "widget": "multiline" },
+    "rows": {
+      "kind": "field",
+      "type": "grid",
+      "label": "農園の間取り（'#'=縁 B=納屋 W=井戸 f=柵 t=杭 P=畑 h/H=薬草 S=開始 '.'=草地）",
+      "order": 10,
+      "description": "1 文字が 1 マス (16px)。P を増減すると畑の区画数が、S を動かすと開始位置が変わる。絵の置き場と当たり判定はこの盤から導かれる。"
+    }
+  }
+}

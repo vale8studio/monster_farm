@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "till",
+  "note": "耕した瞬間の手応え。土くれが上へ跳ねて重力で落ち、足元に土ぼこりがふわっと残る。色は @ でテーマから引く（Controls.fxPalette）。調整ノブ: count=粒の数 / speed.base=跳ねる勢い / accel.y=落ちる速さ。",
+  "duration": 0.6,
+  "emitters": [
+    {
+      "name": "clods",
+      "count": 9,
+      "mode": "burst",
+      "shape": "box",
+      "size": 2.4,
+      "color": ["@soilLight", "@soil", "@soilDark"],
+      "life": { "base": 0.38, "vary": 0.35 },
+      "speed": { "base": 70.0, "vary": 0.5, "over": { "kind": "easeOut", "power": 2.0 } },
+      "dir": { "base": 0.0, "spread": 80.0 },
+      "accel": { "x": 0.0, "y": 240.0 },
+      "sizeOver": { "kind": "linear", "from": 1.0, "to": 0.6 },
+      "alphaOver": { "kind": "fadeOut" },
+      "zIndex": 46
+    },
+    {
+      "name": "dust",
+      "count": 3,
+      "mode": "burst",
+      "shape": "glow",
+      "size": 7.0,
+      "color": ["@soilLight"],
+      "life": { "base": 0.45, "vary": 0.2 },
+      "speed": { "base": 16.0, "vary": 0.4, "over": { "kind": "easeOut", "power": 2.0 } },
+      "dir": { "base": 0.0, "spread": 180.0 },
+      "alphaOver": { "kind": "linear", "from": 0.4, "to": 0.0 },
+      "zIndex": 45
+    }
+  ]
+}

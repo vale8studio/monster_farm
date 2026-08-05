@@ -10,7 +10,7 @@ mod ThemeDoc {
         warning = Color,      // 対象区画や収穫待ちを示す色。
         paper = Color,        // HUDとメニューの面色。
         ink = Color,          // 文字と濃い影の色。
-        accent = Color,       // 主人公の作業着に使う差し色。
+        accent = Color,       // 主人公の藍の野良着。画面で唯一の寒色にして背景から浮かせる。
         shade = PxShade.Spec  // スプライトへ加えるふち光と粒。
     }
 
@@ -18,6 +18,7 @@ mod ThemeDoc {
     pub def path(): String = "assets/sandbox_game.theme.json"
 
     /// 読み込み失敗時に使う土と葉を中心にした既定色票を返す。
+    /// accent は葉と同色にしない — 主人公が背景へ溶けるので、既定でも寒色の藍に倒す。
     pub def defaults(): Doc =
         { version = 1,
           bg = Color.rgb(0.678431, 0.768627, 0.552941),
@@ -26,7 +27,7 @@ mod ThemeDoc {
           warning = Color.rgb(0.694118, 0.176471, 0.141176),
           paper = Color.rgb(0.917647, 0.823529, 0.623529),
           ink = Color.rgb(0.145098, 0.094118, 0.058824),
-          accent = Color.rgb(0.282353, 0.552941, 0.227451),
+          accent = Color.rgb(0.290196, 0.419608, 0.541176),
           shade = { rim = 1.0, contact = 1.0, dither = 0.45, grain = 0.15,
                     grainScale = 2, lightX = -1, lightY = -1 } }
 
@@ -79,6 +80,22 @@ mod ThemeDoc {
     pub def darken(c: Color, k: Float64): Color =
         Color.darken(c, k)
 
+    /// 納屋の屋根の基準色。合図の赤(warning)を沈めた弁柄にして、赤の意味を薄めない。
+    def roofBase(doc: Doc): Color =
+        Color.cool(darken(doc#warning, 0.28), 0.12)
+
+    /// 井戸や水たまりの基準色。葉の色相から起こした澄んだ水色。
+    def waterBase(doc: Doc): Color =
+        Color.cool(lighten(doc#leaf, 0.55), 0.55)
+
+    /// 肌の基準色。テーマの色相に依らない固定色。
+    def skinBase(): Color =
+        Color.rgb(0.760784, 0.545098, 0.352941)
+
+    /// マンドレイクの根の基準色。肌より温かく明るい根菜の色。
+    def rootBase(): Color =
+        Color.warm(lighten(skinBase(), 0.28), 0.10)
+
     /// スプライトや描画で使う意味色名を実際の色へ解決する。
     pub def resolver(doc: Doc, key: String): Color =
         match key {
@@ -93,10 +110,24 @@ mod ThemeDoc {
             case "leafDark"    => Color.cool(darken(doc#leaf, 0.34), 0.08)
             case "warning"     => doc#warning
             case "paper"       => doc#paper
+            case "paperDark"   => darken(doc#paper, 0.18)
             case "ink"         => doc#ink
             case "wood"        => Color.warm(lighten(doc#soil, 0.18), 0.20)
-            case "water"       => Color.cool(lighten(doc#leaf, 0.55), 0.55)
-            case "skin"        => Color.rgb(0.760784, 0.545098, 0.352941)
+            case "woodLight"   => Color.warm(lighten(doc#soil, 0.35), 0.18)
+            case "woodDark"    => Color.cool(darken(doc#soil, 0.30), 0.10)
+            case "roof"        => roofBase(doc)
+            case "roofLight"   => Color.warm(lighten(roofBase(doc), 0.18), 0.10)
+            case "roofDark"    => Color.cool(darken(roofBase(doc), 0.25), 0.08)
+            case "straw"       => Color.warm(darken(doc#paper, 0.12), 0.10)
+            case "strawDark"   => darken(doc#paper, 0.32)
+            case "stone"       => Color.cool(lighten(doc#ink, 0.48), 0.08)
+            case "stoneDark"   => Color.cool(lighten(doc#ink, 0.28), 0.08)
+            case "water"       => waterBase(doc)
+            case "waterDeep"   => Color.cool(darken(waterBase(doc), 0.35), 0.20)
+            case "skin"        => skinBase()
+            case "skinShade"   => darken(skinBase(), 0.25)
+            case "root"        => rootBase()
+            case "rootDark"    => darken(rootBase(), 0.30)
             case _             => { r = 1.0f32, g = 0.0f32, b = 1.0f32 }
         }
 }

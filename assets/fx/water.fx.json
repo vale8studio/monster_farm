@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "water",
+  "note": "水やりの瞬間。しずくが広がって落ち、紙色の小さなきらめきが 1 拍だけ残る。色は @ でテーマから引く（Controls.fxPalette）。加算は使わない（画風）。",
+  "duration": 0.6,
+  "emitters": [
+    {
+      "name": "drops",
+      "count": 12,
+      "mode": "burst",
+      "shape": "circle",
+      "size": 1.8,
+      "color": ["@water", "@waterDeep"],
+      "life": { "base": 0.35, "vary": 0.35 },
+      "speed": { "base": 62.0, "vary": 0.5, "over": { "kind": "easeOut", "power": 1.8 } },
+      "dir": { "base": 0.0, "spread": 110.0 },
+      "accel": { "x": 0.0, "y": 260.0 },
+      "sizeOver": { "kind": "linear", "from": 1.0, "to": 0.55 },
+      "alphaOver": { "kind": "fadeOut" },
+      "zIndex": 46
+    },
+    {
+      "name": "glints",
+      "count": 3,
+      "mode": "burst",
+      "shape": "circle",
+      "size": 1.2,
+      "color": ["@paper"],
+      "life": { "base": 0.22, "vary": 0.3 },
+      "speed": { "base": 30.0, "vary": 0.4, "over": { "kind": "easeOut", "power": 2.0 } },
+      "dir": { "base": 0.0, "spread": 90.0 },
+      "alphaOver": { "kind": "fadeOut" },
+      "zIndex": 47
+    }
+  ]
+}

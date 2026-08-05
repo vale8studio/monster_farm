@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "sow",
+  "note": "種をまいた瞬間。小さな種粒が弧を描いて土へ落ち、薄い土けむりが立つ。色は @ でテーマから引く（Controls.fxPalette）。",
+  "duration": 0.55,
+  "emitters": [
+    {
+      "name": "seeds",
+      "count": 6,
+      "mode": "burst",
+      "shape": "box",
+      "size": 1.6,
+      "color": ["@straw", "@ink"],
+      "life": { "base": 0.32, "vary": 0.3 },
+      "speed": { "base": 55.0, "vary": 0.4, "over": { "kind": "easeOut", "power": 1.6 } },
+      "dir": { "base": 0.0, "spread": 60.0 },
+      "accel": { "x": 0.0, "y": 220.0 },
+      "alphaOver": { "kind": "fadeOut" },
+      "zIndex": 46
+    },
+    {
+      "name": "dust",
+      "count": 2,
+      "mode": "burst",
+      "shape": "glow",
+      "size": 6.0,
+      "color": ["@soilLight"],
+      "life": { "base": 0.4, "vary": 0.2 },
+      "speed": { "base": 12.0, "vary": 0.3, "over": { "kind": "easeOut", "power": 2.0 } },
+      "dir": { "base": 0.0, "spread": 180.0 },
+      "alphaOver": { "kind": "linear", "from": 0.35, "to": 0.0 },
+      "zIndex": 45
+    }
+  ]
+}

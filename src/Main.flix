@@ -10,8 +10,10 @@ def main(): Unit \ IO =
             let theme = ThemeDoc.load(ThemeDoc.path());
             let sprites = PxSpriteDoc.load(World.spritePath());
             let shader = Controls.loadShader();
+            let map = MapDoc.load(MapDoc.path());
+            let fx = Controls.loadFx(theme);
             App.game({
-                init = World.initial(doc, theme, sprites, shader),
+                init = World.initial(doc, theme, sprites, shader, map, fx),
                 update = (f, w) ->
                     checked_ecast(Controls.step(f, w))
                         |> (w1 -> ActiveDocs.step(World.activeDocs(w1), w1)),
@@ -20,7 +22,12 @@ def main(): Unit \ IO =
                     (SampleDoc.path(), Controls.reloadDoc) ::
                     (ThemeDoc.path(), Controls.reloadTheme) ::
                     (World.spritePath(), Controls.reloadSprites) ::
-                    (World.shaderPath(), Controls.reloadShader) :: Nil
+                    (World.shaderPath(), Controls.reloadShader) ::
+                    (MapDoc.path(), Controls.reloadMap) ::
+                    (Controls.fxTillPath(), Controls.reloadFx) ::
+                    (Controls.fxSowPath(), Controls.reloadFx) ::
+                    (Controls.fxWaterPath(), Controls.reloadFx) ::
+                    (Controls.fxDenyPath(), Controls.reloadFx) :: Nil
             })
                 |> App.reloadOn(GameEngine.Key.F1, Controls.reloadAll)
                 |> App.onBakeRequest(Bake.allShots)

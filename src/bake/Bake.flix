@@ -19,10 +19,13 @@ mod Bake {
     /// 現在のDoc一式を読み、焼き出し用の初期状態を作る。
     def loadWorld(): World.World \ IO =
         run {
+            let theme = ThemeDoc.load(ThemeDoc.path());
             World.initial(SampleDoc.load(SampleDoc.path()),
-                ThemeDoc.load(ThemeDoc.path()),
+                theme,
                 PxSpriteDoc.load(World.spritePath()),
-                Controls.loadShader())
+                Controls.loadShader(),
+                MapDoc.load(MapDoc.path()),
+                Controls.loadFx(theme))
         } with Fs.FileRead.runWithIO
 
     /// 焼くときの時刻（秒）。実時間でなく固定値を使う — 空の流れも塵の位置もこの t
@@ -32,6 +35,11 @@ mod Bake {
     /// 初期状態から決定操作を行い、農園を歩ける場面へ進める。
     def playWorld(world: World.World): World.World =
         World.confirm(world)
+
+    /// 主人公を納屋の右肩の裏へ立たせ、前後の帯（Y ソート）の隠れを確かめる場面を作る。
+    /// 足元が納屋より奥なので、体の左半分が屋根の陰に隠れれば正しい。
+    def barnsideWorld(world: World.World): World.World =
+        { hero = { x = 9, y = 2 }, facing = Dir4.Down | playWorld(world) }
 
     /// 正面の1区画を三日育て、収穫待ちの見本状態を作る。
     def readyWorld(world: World.World): World.World =
@@ -63,6 +71,8 @@ mod Bake {
         shoot(cfg, ctx, w0, "title")
             :: shoot(cfg, ctx, playWorld(w0), "field")
             :: shoot(cfg, ctx, readyWorld(w0), "ready")
+            :: shoot(cfg, ctx, barnsideWorld(w0), "barnside")
+            :: shoot(cfg, ctx, World.toggleMenu(playWorld(w0)), "menu")
             :: Nil
 
     /// 1 場面を PNG に焼き、焼けたファイルパスを返す。
@@ -110,32 +120,49 @@ mod Bake {
                 case None => ()
                 case Some(cand) => {
                     let w = loadWorld();
-                    let sprites = run { PxSpriteDoc.load(World.spritePath()) }
-                        with Fs.FileRead.runWithIO;
+                    let (sprites, fxs) = run {
+                        (PxSpriteDoc.load(World.spritePath()), Controls.loadFx(cand))
+                    } with Fs.FileRead.runWithIO;
                     discard shoot({ background = cand#bg | cfg }, ctx,
-                        World.withTheme(cand, sprites, w), stripJson(f))
+                        World.withTheme(cand, sprites, fxs, w), stripJson(f))
                 }
             }
         })
 
-    /// 1 Doc の全スプライト×全コマを 1 枚に並べる。
+    /// 1 コマの格子幅（文字数）を返す。
+    def frameW(rows: List[String]): Int32 =
+        rows |> List.head |> Option.map(String.length) |> Option.getWithDefault(0)
+
+    /// 1 Doc の全スプライト×全コマを、大きさに合わせた棚詰めで 1 枚に並べる。
+    /// 固定マスだと納屋のような大物がはみ出して他を覆うので、右端で次の棚へ折り返す。
     def spriteSheet(cfg: Bakery.BakeConfig, doc: PxSpriteDoc.Doc, theme: ThemeDoc.Doc,
                     out: String): Unit \ IO =
-        let s = 4;
-        let cellW = 74.0;
-        let cellH = 56.0;
-        let items = Map.toList(doc#sprites) |> List.zipWithIndex |> List.flatMap(entry -> {
-            let (rowIdx, sp) = entry;
+        let s = 3;
+        let gap = 8.0;
+        let final = Map.toList(doc#sprites) |> List.foldLeft((acc, sp) -> {
+            let (items, x0, y0, shelfH) = acc;
             let (name, sprite) = sp;
-            let y0 = 10.0 + Int32.toFloat64(rowIdx) * cellH;
-            Map.toList(sprite#frames) |> List.zipWithIndex |> List.flatMap(frEntry -> {
-                let (frameIdx, fr) = frEntry;
-                let (frame, _) = fr;
-                let x0 = 10.0 + Int32.toFloat64(frameIdx) * cellW;
-                PxSprite.draw(doc, name, frame, { x = x0, y = y0 },
-                    false, s, key -> ThemeDoc.resolver(theme, key), 10)
-            })
-        });
+            let frames = Map.toList(sprite#frames);
+            let unitW = (frames |> List.map(fr -> { let (_, rows) = fr; frameW(rows) * s })
+                |> List.sum |> Int32.toFloat64)
+                + Int32.toFloat64(List.length(frames) - 1) * gap;
+            let unitH = frames |> List.map(fr -> { let (_, rows) = fr; List.length(rows) * s })
+                |> List.maximum |> Option.getWithDefault(0) |> Int32.toFloat64;
+            let wraps = x0 + unitW > cfg#design#x - gap and x0 > gap + 0.1;
+            let sx = if (wraps) gap else x0;
+            let sy = if (wraps) y0 + shelfH + gap else y0;
+            let newShelf = if (wraps) unitH else Float64.max(shelfH, unitH);
+            let drawnAll = frames |> List.foldLeft((facc, fr) -> {
+                let (fitems, fx) = facc;
+                let (frame, rows) = fr;
+                let drawn = PxSprite.draw(doc, name, frame, { x = fx, y = sy }, false, s,
+                    key -> ThemeDoc.resolver(theme, key), 10);
+                (List.append(fitems, drawn), fx + Int32.toFloat64(frameW(rows) * s) + gap)
+            }, ((Nil: List[Render.PlacedItem]), sx));
+            let (frameItems, _) = drawnAll;
+            (List.append(items, frameItems), sx + unitW + gap, sy, newShelf)
+        }, ((Nil: List[Render.PlacedItem]), gap, gap, 0.0));
+        let (items, _, _, _) = final;
         let (drawables, polygons) = Render.draw(items);
         Bakery.renderPng(cfg, drawables, polygons, out);
         println("baked: ${cfg#outDir}/${out}.png")
