@@ -1,0 +1,69 @@
+{
+  "//": "shop.kind.jsonの編集項目。gear に1行足すと道具が増えます。",
+  "version": 1,
+  "sections": [
+    {
+      "kind": "group",
+      "title": "どうぐ屋の棚",
+      "fields": [
+        {
+          "key": "gear",
+          "label": "買える道具",
+          "type": "list",
+          "description": "1行が1つの品です。attackBonus は戦闘の攻撃力、damageCut は受けるダメージの減り、tillDiscount は耕しに要る体力の減りで、いずれも重ねるほど効きます。salesMultiplier は売値に掛かる販路の倍率で、これだけは合計せず「持っている中でいちばん良い1つ」が効きます。"
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "title": "店の文言",
+      "fields": [
+        {
+          "key": "seedTitle",
+          "label": "タネ屋の見出し",
+          "type": "string"
+        },
+        {
+          "key": "gearTitle",
+          "label": "どうぐ屋の見出し",
+          "type": "string"
+        },
+        {
+          "key": "shopGold",
+          "label": "所持金の見出し",
+          "type": "string"
+        },
+        {
+          "key": "shopHeld",
+          "label": "所持数の見出し",
+          "type": "string"
+        },
+        {
+          "key": "shopOwned",
+          "label": "買い済みの札",
+          "type": "string"
+        },
+        {
+          "key": "shopTooPoor",
+          "label": "お金が足りない時の文",
+          "type": "string"
+        },
+        {
+          "key": "shopBought",
+          "label": "買えた時の文",
+          "type": "string"
+        },
+        {
+          "key": "shopHint",
+          "label": "店の操作案内",
+          "type": "string"
+        },
+        {
+          "key": "shopClose",
+          "label": "店を出る選択肢",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

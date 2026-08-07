@@ -6,20 +6,30 @@ def main(): Unit \ IO =
     if (GameEngine.ensureMainThread()) ()
     else {
         run {
-            let doc = SampleDoc.load(SampleDoc.path());
+            let docs = { sample = SampleDoc.load(SampleDoc.path()),
+                         battle = BattleDoc.load(BattleDoc.path()),
+                         mandrake = MandrakeDoc.load(MandrakeDoc.path()),
+                         shop = ShopDoc.load(ShopDoc.path()),
+                         economy = EconomyDoc.load(EconomyDoc.path()),
+                         controls = ControlsDoc.load(ControlsDoc.path()) };
             let theme = ThemeDoc.load(ThemeDoc.path());
             let sprites = PxSpriteDoc.load(World.spritePath());
             let shader = Controls.loadShader();
             let map = MapDoc.load(MapDoc.path());
             let fx = Controls.loadFx(theme);
             App.game({
-                init = World.initial(doc, theme, sprites, shader, map, fx),
+                init = World.initial(docs, theme, sprites, shader, map, fx),
                 update = (f, w) ->
                     checked_ecast(Controls.step(f, w))
                         |> (w1 -> ActiveDocs.step(World.activeDocs(w1), w1)),
                 view = (ctx, w) -> checked_ecast(View.frame(ctx, w)),
                 reloads =
                     (SampleDoc.path(), Controls.reloadDoc) ::
+                    (BattleDoc.path(), Controls.reloadBattleDoc) ::
+                    (MandrakeDoc.path(), Controls.reloadMandrakeDoc) ::
+                    (ShopDoc.path(), Controls.reloadShopDoc) ::
+                    (EconomyDoc.path(), Controls.reloadEconomyDoc) ::
+                    (ControlsDoc.path(), Controls.reloadControlsDoc) ::
                     (ThemeDoc.path(), Controls.reloadTheme) ::
                     (World.spritePath(), Controls.reloadSprites) ::
                     (World.shaderPath(), Controls.reloadShader) ::

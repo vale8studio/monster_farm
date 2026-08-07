@@ -114,9 +114,9 @@ mod ViewField {
     // ── 畑床 ──
 
     /// 畑全体の床を描く: 踏んだ跡ほどの淡い下地、四辺の低い縁板、四隅の杭、各区画の土。
-    /// 置き場は間取り Doc の P マスの外接矩形から導く — 盤を編集すると縁板も付いてくる。
+    /// 置き場は「いま耕せる範囲」から導く — 店で畑を広げると囲いも一緒に広がる。
     def bed(w: World.World): List[Render.PlacedItem] =
-        match MapDoc.boundsOf(w#map, "plot") {
+        match World.fieldBounds(w) {
             case None    => Nil
             case Some(b) => {
                 let o = { x = Int32.toFloat64(b#minX) * World.tileSize() - 8.0,
@@ -152,9 +152,11 @@ mod ViewField {
         let at = { x = Int32.toFloat64(p#cell#x) * World.tileSize() + 1.0,
                    y = Int32.toFloat64(p#cell#y) * World.tileSize() + 1.0 };
         let inner = { x = 14.0, y = 14.0 };
+        // 湿りは畑の状態を読む一番の手がかりなので、乾いた土とはっきり差を付ける。
         let wet = if (p#watered)
-            { at = at, item = Render.box(inner, Color.cool(ThemeDoc.darken(w#theme#soil, 0.1), 0.25), zBed() + 4)
-                |> Render.rounded(2.0) |> Render.fade(0.3f32) } :: Nil
+            { at = at,
+              item = Render.box(inner, Color.cool(ThemeDoc.darken(w#theme#soil, 0.42), 0.3), zBed() + 4)
+                |> Render.rounded(2.0) |> Render.fade(0.72f32) } :: Nil
         else Nil;
         match p#state {
             case World.PlotState.Wild => wildFloor(w, p, at, inner)

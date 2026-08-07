@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "note": "キーの割り当てと、設定画面に出る文言です。ゲーム中は Z で設定画面が開き、そこで割り当てを替えられます（替えたぶんはそのセッションの間だけ効きます）。ここに書いた値が起動時の既定になります。使える名前は Space / Enter / Escape / B / C / H / M / X です。移動（矢印・WASD）と設定を開く Z は替えられません。保存すると起動中のゲームへ反映されます。",
+
+  "keyAct": "Space",
+  "keyDecide": "Enter",
+  "keyCancel": "Escape",
+  "keyBook": "M",
+
+  "settingsTitle": "せってい ── キーわりあて",
+  "roleAct": "さぎょう",
+  "roleDecide": "きめる",
+  "roleCancel": "ひきかえす",
+  "roleBook": "てちょう",
+  "roleMove": "いどう",
+  "roleFixed": "やじるし／WASD（かえられません）",
+  "settingsWaiting": "あたらしい キーを おしてください",
+  "settingsTaken": "その キーは ほかで つかっています。",
+  "settingsReserved": "その キーは かえられません。",
+  "settingsChanged": "わりあてを かえました。",
+  "settingsClose": "とじる"
+}

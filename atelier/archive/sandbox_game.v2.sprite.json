@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "note": "農園の小物と作物のドット絵一式(候補 a 案)。文字は意味色キーで、実色は ThemeDoc.resolver が解決する。hero と作物・薬草・アイコンは読み込み時に PxShade が陰影を乗せる。納屋・井戸・柵・杭は 3 階調の手塗りなので PxShade を掛けない(World.polished 参照)。",
+  "paletteFile": "assets/sandbox_game.palette.json",
+  "entityId": "sandbox_game.sprites",
+  "legend": {
+    "a": "accent",
+    "A": "accentLight",
+    "d": "accentDark",
+    "w": "wood",
+    "W": "woodLight",
+    "u": "woodDark",
+    "r": "roof",
+    "R": "roofLight",
+    "q": "roofDark",
+    "p": "paper",
+    "e": "paperDark",
+    "i": "ink",
+    "s": "stone",
+    "S": "stoneDark",
+    "t": "soil",
+    "T": "soilLight",
+    "g": "soilDark",
+    "l": "leaf",
+    "L": "leafLight",
+    "k": "leafDark",
+    "n": "warning",
+    "h": "skin",
+    "H": "skinShade",
+    "o": "root",
+    "O": "rootDark",
+    "c": "water",
+    "C": "waterDeep",
+    "m": "straw",
+    "M": "strawDark"
+  },
+  "sprites": {
+    "barn": {
+      "note": "納屋。64×40 を scale2 で 128×80。大物なので陰影は手塗り(PxShade を掛けない)。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..........RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..........",
+          ".........RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR.........",
+          "........Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq........",
+          ".......Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq.......",
+          "......Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq......",
+          ".....Rrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrq.....",
+          "....Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq....",
+          "...Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq...",
+          "..Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq..",
+          ".Rrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqq.",
+          "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq",
+          "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq",
+          "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq",
+          "Rrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrqqrrrrrq",
+          "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrq",
+          "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+          "..Wuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwwwwwwuwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwuuuuuuuuuwwuwwwwwwwuwwwwwwwwwwwuwwwwwwwuwuuuuuuuuuwwwwu..",
+          "..Wwwwwupppupppuwwuwwwwwwuuuuuuuuuuuuuuwwwwwwwuwupppupppuwwwwu..",
+          "..WwwwwupppupppuwwuwwwwwwuWWWWWWWWWWWWuwwwwwwwuwupppupppuwwwwu..",
+          "..Wwwwwupppupppuwwuwwwwwwuuttttuggggguuwwwwwwwuwupppupppuwwwwu..",
+          "..Wwwwwueeeueeeuwwuwwwwwwututttugggguguwwwwwwwuwueeeueeeuwwwwu..",
+          "..Wwwwwueeeueeeuwwuwwwwwwuttuttugggugguwwwwwwwuwueeeueeeuwwwwu..",
+          "..Wwwwwueeeueeeuwwuwwwwwwutttutugguggguwwwwwwwuwueeeueeeuwwwwu..",
+          "..Wwwwwuuuuuuuuuwwuwwwwwwuttttuugugggguwwwwwwwuwuuuuuuuuuwwwwu..",
+          "..WwwwwWWWWWWWWWwwuwwwwwwutttttuuggggguwwwwwwwuwWWWWWWWWWwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          "..Wwwwwwwwuwwwwwwwuwwwwwwutttttugggggguwwwwwwwuwwwwwwwuwwwwwwu..",
+          ".ssSssssSssssSssssSssssSssssSssssSssssSssssSssssSssssSssssSssss.",
+          ".ssssSssssSssssSssssSssssSssssSssssSssssSssssSssssSssssSssssSss."
+        ]
+      }
+    },
+    "well": {
+      "note": "井戸。26×22 を scale2 で 52×44。陰影は手塗り(PxShade なし)。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          ".....Rrrrrrrrrrrrrrrq.....",
+          "....Rrrrrrrrrrrrrrrrrq....",
+          "...Rrrrrrrrrrrrrrrrrrrq...",
+          "..Rrrrrrrrrrrrrrrrrrrrrq..",
+          ".Rrrrrrrrrrrrrrrrrrrrrrrq.",
+          ".qqqqqqqqqqqqqqqqqqqqqqqq.",
+          "..wu........i.........wu..",
+          "..wu........i.........wu..",
+          "..wu........i.........wu..",
+          "..wu........i.........wu..",
+          "..wu......WWWWW.......wu..",
+          "..wu......wwwww.......wu..",
+          "..wu......uuuuu.......wu..",
+          "..wu..................wu..",
+          "...ssssSsssssSsssssSsss...",
+          ".sssCCcccccCCCCCCCCCCCsss.",
+          "sssCCCCCCCCCCCCcCCCCCCCsss",
+          "ssssCCCCCCCCCCCCCCCCCCssss",
+          "sssssSsssssSsssssSsssSssss",
+          ".ssSssssSsssssSsssssSssss.",
+          "..sssSsssssSsssssSssssss..",
+          ".SSSSSSSSSSSSSSSSSSSSSSSS."
+        ]
+      }
+    },
+    "fence_seg": {
+      "note": "柵の 1 区間。横に敷き詰める。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "................",
+          ".WWW............",
+          ".wwu............",
+          ".wwu............",
+          "WwwWWWWWWWWWWWWW",
+          "uwwuuuuuuuuuuuuu",
+          ".wwu............",
+          ".wwu............",
+          "WwwWWWWWWWWWWWWW",
+          "uwwuuuuuuuuuuuuu",
+          ".wwu............",
+          ".wwu............"
+        ]
+      }
+    },
+    "mandrake_sprout": {
+      "note": "芽。8×4。双葉が開く。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          ".L...k..",
+          ".lL.kl..",
+          "..lkl...",
+          "...k...."
+        ]
+      }
+    },
+    "mandrake_young": {
+      "note": "若葉。10×7。ロゼットの下に根の頭がのぞく。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..L..kL...",
+          ".lLl.lLk..",
+          ".klllllk..",
+          "..klllk...",
+          "...lll....",
+          "..g.k.g...",
+          "...oOo...."
+        ]
+      }
+    },
+    "mandrake_ready": {
+      "note": "収穫待ち。12×11。密な葉むらの下に根の肩、右に赤い実の合図。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..kL...L....",
+          ".kLlL.lLk...",
+          ".klllklllk..",
+          "..lllllll...",
+          ".k.lllll.k..",
+          "...klllk.n..",
+          "....lll..n..",
+          "..g.....g...",
+          "...oooO.....",
+          "..ooooOO....",
+          "...ooOO....."
+        ]
+      }
+    },
+    "seed_mound": {
+      "note": "種をまいた土の盛り。8×4。中央の黒点が種。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..TTt...",
+          ".Ttttg..",
+          ".Tttitg.",
+          "..gggg.."
+        ]
+      }
+    },
+    "herb_red": {
+      "note": "赤い花の薬草。8×10。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "...n....",
+          "..nnn...",
+          "...n....",
+          "...k....",
+          ".l.k.L..",
+          "..lkl...",
+          "...k....",
+          "...k....",
+          ".k.kl...",
+          "..kk...."
+        ]
+      }
+    },
+    "herb_pale": {
+      "note": "白い花の薬草。8×10。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "...p....",
+          "..pep...",
+          "...p....",
+          "...k....",
+          ".L.k.l..",
+          "..lkL...",
+          "...k....",
+          "...k....",
+          ".l.k....",
+          "..kk...."
+        ]
+      }
+    },
+    "stake": {
+      "note": "図鑑ラベルの杭。10×12。紙の札にインクの走り書き。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..ppppppp.",
+          "..peeeeep.",
+          "..pipi.ep.",
+          "..pi.iiep.",
+          "..peeeeep.",
+          "....uw....",
+          "....uw....",
+          "....uw....",
+          "....uw....",
+          "....uw....",
+          "....uW....",
+          "....u....."
+        ]
+      }
+    },
+    "icon_day": {
+      "note": "日数アイコン: 麦わら色の太陽。7×7。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "...i...",
+          ".i.m.i.",
+          "..mmm..",
+          ".imMmi.",
+          "..mmm..",
+          ".i.m.i.",
+          "...i..."
+        ]
+      }
+    },
+    "icon_seed": {
+      "note": "種袋アイコン。7×7。上のくびれが袋の口。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "...ii..",
+          "..iei..",
+          ".ieeei.",
+          ".ieeei.",
+          ".ieeei.",
+          "..iii..",
+          "......."
+        ]
+      }
+    },
+    "icon_root": {
+      "note": "マンドレイクの根アイコン。7×7。",
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "frames": {
+        "idle": [
+          "..lkl..",
+          "...k...",
+          "..ooo..",
+          ".ooOoo.",
+          "..oOo..",
+          ".o.O.o.",
+          "...O..."
+        ]
+      }
+    },
+    "hero": {
+      "note": "carve-sprite で三面図から彫った 4 方向 (10×18)。idle/walk_a/walk_b が正面(下向き)、up_*/side_* が背面と右向き。左向きは side の flipX。陰影は PxShade が乗せる。",
+      "anchor": {
+        "x": 5,
+        "y": 17
+      },
+      "frames": {
+        "idle": [
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hihhih..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aAAaaaaaaa",
+          "aaaaaaaaaa",
+          "haaaaaaaah",
+          ".adddddda.",
+          "..dd..dd..",
+          "..dd..dd..",
+          "..dd..dd..",
+          "..ii..ii..",
+          "..ii..ii..",
+          ".........."
+        ],
+        "walk_a": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hihhih..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aAAaaaaaaa",
+          "aaaaaaaaah",
+          "haaaaaaaa.",
+          ".adddddd..",
+          "..dd..dd..",
+          "..ii..dd..",
+          "......ii..",
+          "......ii..",
+          ".........."
+        ],
+        "walk_b": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hihhih..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aaAaaaaaaa",
+          "haaaaaaaaa",
+          ".aaaaaaaah",
+          "..dddddda.",
+          "..dd..dd..",
+          "..dd..ii..",
+          "..ii......",
+          "..ii......",
+          ".........."
+        ],
+        "up": [
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aAAaaaaaaa",
+          "aaaaaaaaaa",
+          "haaaaaaaah",
+          ".adddddda.",
+          "..dd..dd..",
+          "..dd..dd..",
+          "..dd..dd..",
+          "..ii..ii..",
+          "..ii..ii..",
+          ".........."
+        ],
+        "up_walk_a": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aaAaaaaaaa",
+          "haaaaaaaaa",
+          ".aaaaaaaah",
+          "..dddddda.",
+          "..dd..dd..",
+          "..dd..ii..",
+          "..ii......",
+          "..ii......",
+          ".........."
+        ],
+        "up_walk_b": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          "..hhhhhh..",
+          ".aaaaaaaa.",
+          "aAAaaaaaaa",
+          "aAAaaaaaaa",
+          "aaaaaaaaah",
+          "haaaaaaaa.",
+          ".adddddd..",
+          "..dd..dd..",
+          "..ii..dd..",
+          "......ii..",
+          "......ii..",
+          ".........."
+        ],
+        "side": [
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "...hhhhhh.",
+          "...hhhhih.",
+          "...hhhhhh.",
+          "..aaaaaaa.",
+          ".aaaaaaaaa",
+          ".adaaaaaaa",
+          ".adaaaaaaa",
+          "..haaaaaa.",
+          "..ddddddd.",
+          "...ddddd..",
+          "...ddddd..",
+          "...ddddd..",
+          "...iiiii..",
+          "...iiiiii.",
+          ".........."
+        ],
+        "side_walk_a": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "...hhhhhh.",
+          "...hhhhih.",
+          "...hhhhhh.",
+          "..aaaaaaa.",
+          ".aaaaaaaaa",
+          ".aaaaaaaaa",
+          "aaaaaaadaa",
+          "aaaaaaddaa",
+          ".ddddddddd",
+          ".ddddddddd",
+          ".dddddiiii",
+          "iiiii.....",
+          ".iiii.....",
+          ".........."
+        ],
+        "side_walk_b": [
+          "..........",
+          ".mmmmmmmm.",
+          "mmmmmmmmmm",
+          "MMMMMMMMMM",
+          "...hhhhhh.",
+          "...hhhhih.",
+          "...hhhhhh.",
+          "..aaaaaaa.",
+          ".aaaaaaaaa",
+          ".addadaaaa",
+          "aaaddhaaaa",
+          "aaaddddddd",
+          ".dddddddd.",
+          ".ddddddddd",
+          ".dddddiiii",
+          "iiiii.....",
+          "iiiiii....",
+          ".........."
+        ]
+      },
+      "lint-sprite": "対象外(jaggy) — 帽子のつばから顔・肩へのくびれは意図した段差(carve の三面図と一致)"
+    }
+  }
+}

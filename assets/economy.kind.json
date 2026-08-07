@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "note": "借金と返済の調整値、夜の帳場に出る文言です。借金は難しさではなく時計で、毎朝 interestRate だけふくらみます。返した割合（返済率）が店の棚を開く鍵になり、種と道具の unlockAt と突き合わされます。数値はすべて仮置きです。保存すると起動中のゲームへ反映されます。",
+
+  "debtStart": 5000,
+  "interestRate": 0.005,
+  "repayStep": 500,
+
+  "ledgerTitle": "よるの ちょうば",
+  "ledgerSales": "きょうの うりあげ",
+  "ledgerNothing": "きょうは なにも ぬかなかった。",
+  "ledgerDebt": "しゃっきん",
+  "ledgerRate": "へんさいりつ",
+  "ledgerInterest": "まいあさ りそくが つく",
+  "ledgerRepay": "へんさい する",
+  "ledgerRepayAll": "ぜんがく つっこむ",
+  "ledgerSkip": "ねる（つぎの 日へ）",
+  "ledgerPaid": "かえした。",
+  "ledgerTooPoor": "かえす おかねが ない。",
+  "ledgerCleared": "かんさい した！",
+  "shelfLocked": "？？？",
+  "shelfLockedNote": "へんさいが すすむと ならぶ"
+}

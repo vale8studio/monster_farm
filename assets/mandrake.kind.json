@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "note": "育てられるマンドレイクの図鑑です。rows に1行足すと種が増えます（コードは変えません）。seedPrice がタネ屋の値段、price が勝って収穫した時の実入り、hp と attack が引き抜いた先の強さ、spriteBattle / spriteBloom / spriteIcon が場面ごとの姿です（戦闘の全身・畑の地上部・店のミニキャラ）。同じ絵を拡大して使い回さず、見せたい大きさで描いた絵をそれぞれ指します。保存すると起動中のゲームへ反映されます。",
+  "rows": [
+    {
+      "id": "kanzo",
+      "name": "甘草",
+      "seedPrice": 20,
+      "price": 100,
+      "hp": 12,
+      "attack": 4,
+      "level": 3,
+      "unlockAt": 0.0,
+      "spriteBattle": "kanzo_battle",
+      "spriteBloom": "kanzo_bloom",
+      "spriteIcon": "kanzo_icon",
+      "desc": "いちばん よわい。ひとふりで たおれる。"
+    },
+    {
+      "id": "toki",
+      "name": "当帰",
+      "seedPrice": 55,
+      "price": 180,
+      "hp": 20,
+      "attack": 6,
+      "level": 7,
+      "unlockAt": 0.1,
+      "spriteBattle": "toki_battle",
+      "spriteBloom": "toki_bloom",
+      "spriteIcon": "toki_icon",
+      "desc": "しろい こばなを かさのように ひろげる。にげあしが はやい。"
+    },
+    {
+      "id": "shakuyaku",
+      "name": "芍薬",
+      "seedPrice": 120,
+      "price": 300,
+      "hp": 34,
+      "attack": 14,
+      "level": 12,
+      "unlockAt": 0.1,
+      "spriteBattle": "shakuyaku_battle",
+      "spriteBloom": "shakuyaku_bloom",
+      "spriteIcon": "shakuyaku_icon",
+      "desc": "おおりんの はなを さかせる。はなびらを ちらして めつぶしを してくる。"
+    },
+    {
+      "id": "oren",
+      "name": "黄連",
+      "seedPrice": 180,
+      "price": 420,
+      "hp": 40,
+      "attack": 20,
+      "level": 16,
+      "unlockAt": 0.1,
+      "spriteBattle": "oren_battle",
+      "spriteBloom": "oren_bloom",
+      "spriteIcon": "oren_icon",
+      "desc": "にがい。かみつかれると まもりが さがる。みつばが はの ように するどい。"
+    },
+    {
+      "id": "jio",
+      "name": "地黄",
+      "seedPrice": 320,
+      "price": 600,
+      "hp": 70,
+      "attack": 28,
+      "level": 24,
+      "unlockAt": 0.25,
+      "spriteBattle": "jio_battle",
+      "spriteBloom": "jio_bloom",
+      "spriteIcon": "jio_icon",
+      "desc": "くろく ふとった ね。うごきは にぶいが、なぐっても なぐっても たおれない。"
+    },
+    {
+      "id": "keihi",
+      "name": "桂皮",
+      "seedPrice": 480,
+      "price": 900,
+      "hp": 82,
+      "attack": 38,
+      "level": 30,
+      "unlockAt": 0.25,
+      "spriteBattle": "keihi_battle",
+      "spriteBloom": "keihi_bloom",
+      "spriteIcon": "keihi_icon",
+      "desc": "じゅひを まいた からだ。ひの ような いきを はき、ツナギを こがす。"
+    }
+  ]
+}

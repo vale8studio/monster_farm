@@ -92,9 +92,88 @@ mod ThemeDoc {
     def skinBase(): Color =
         Color.rgb(0.760784, 0.545098, 0.352941)
 
-    /// マンドレイクの根の基準色。肌より温かく明るい根菜の色。
+    /// マンドレイクの根の基準色。甘草という生薬そのものの黄金色（企画書の図鑑の値）。
+    /// 種を増やすときは、種ごとにこの3色を差し替えて描き分ける。
     def rootBase(): Color =
-        Color.warm(lighten(skinBase(), 0.28), 0.10)
+        Color.rgb(0.788235, 0.635294, 0.290196)
+
+    /// 根の日なた側。テーマから導かず図鑑の値をそのまま置く — 根の3色は
+    /// 「この生薬はこの色」という題材の側の決めごとで、農園の色相には従わない。
+    def rootLightBase(): Color =
+        Color.rgb(0.894118, 0.764706, 0.454902)
+
+    /// 根の影側。
+    def rootDarkBase(): Color =
+        Color.rgb(0.560784, 0.423529, 0.133333)
+
+    /// 当帰の根の3色。甘草と同じく図鑑の値をそのまま置く。
+    /// 種を増やすたびにここへ3色を足す — 生薬の色は農園の色相から導けない。
+    def tokiBase(): Color =
+        Color.rgb(0.847059, 0.803922, 0.705882)
+
+    /// 当帰の日なた側。
+    def tokiLightBase(): Color =
+        Color.rgb(0.941176, 0.913725, 0.839216)
+
+    /// 当帰の影側。
+    def tokiDarkBase(): Color =
+        Color.rgb(0.603922, 0.556863, 0.454902)
+
+    /// 芍薬の根の基準色。図鑑の値をそのまま置く。
+    def shakuyakuBase(): Color =
+        Color.rgb(0.85098, 0.627451, 0.643137)
+
+    /// 芍薬の根の日なた側。図鑑の値をそのまま置く。
+    def shakuyakuLightBase(): Color =
+        Color.rgb(0.94902, 0.776471, 0.784314)
+
+    /// 芍薬の根の影側。図鑑の値をそのまま置く。
+    def shakuyakuDarkBase(): Color =
+        Color.rgb(0.619608, 0.392157, 0.407843)
+
+    /// 黄連の根の基準色。図鑑の値をそのまま置く。
+    def orenBase(): Color =
+        Color.rgb(0.839216, 0.72549, 0.227451)
+
+    /// 黄連の根の日なた側。図鑑の値をそのまま置く。
+    def orenLightBase(): Color =
+        Color.rgb(0.941176, 0.862745, 0.470588)
+
+    /// 黄連の根の影側。図鑑の値をそのまま置く。
+    def orenDarkBase(): Color =
+        Color.rgb(0.588235, 0.486275, 0.070588)
+
+    /// 地黄の根の基準色。図鑑の値をそのまま置く。
+    def jioBase(): Color =
+        Color.rgb(0.298039, 0.227451, 0.27451)
+
+    /// 地黄の根の日なた側。図鑑の値をそのまま置く。
+    def jioLightBase(): Color =
+        Color.rgb(0.431373, 0.333333, 0.4)
+
+    /// 地黄の根の影側。図鑑の値をそのまま置く。
+    def jioDarkBase(): Color =
+        Color.rgb(0.172549, 0.129412, 0.164706)
+
+    /// 桂皮の根の基準色。図鑑の値をそのまま置く。
+    def keihiBase(): Color =
+        Color.rgb(0.658824, 0.368627, 0.196078)
+
+    /// 桂皮の根の日なた側。図鑑の値をそのまま置く。
+    def keihiLightBase(): Color =
+        Color.rgb(0.807843, 0.509804, 0.313725)
+
+    /// 桂皮の根の影側。図鑑の値をそのまま置く。
+    def keihiDarkBase(): Color =
+        Color.rgb(0.443137, 0.223529, 0.101961)
+
+    /// 花びらの基準色。種をまたいで使う花の色。
+    def petalBase(): Color =
+        Color.rgb(0.784314, 0.431373, 0.54902)
+
+    /// 花びらの日なた側。種をまたいで使う花の色。
+    def petalLightBase(): Color =
+        Color.rgb(0.941176, 0.662745, 0.745098)
 
     /// スプライトや描画で使う意味色名を実際の色へ解決する。
     pub def resolver(doc: Doc, key: String): Color =
@@ -127,7 +206,25 @@ mod ThemeDoc {
             case "skin"        => skinBase()
             case "skinShade"   => darken(skinBase(), 0.25)
             case "root"        => rootBase()
-            case "rootDark"    => darken(rootBase(), 0.30)
+            case "rootLight"   => rootLightBase()
+            case "rootDark"    => rootDarkBase()
+            case "toki"        => tokiBase()
+            case "tokiLight"   => tokiLightBase()
+            case "tokiDark"    => tokiDarkBase()
+            case "shakuyaku"   => shakuyakuBase()
+            case "shakuyakuLight"=> shakuyakuLightBase()
+            case "shakuyakuDark"=> shakuyakuDarkBase()
+            case "oren"        => orenBase()
+            case "orenLight"   => orenLightBase()
+            case "orenDark"    => orenDarkBase()
+            case "jio"         => jioBase()
+            case "jioLight"    => jioLightBase()
+            case "jioDark"     => jioDarkBase()
+            case "keihi"       => keihiBase()
+            case "keihiLight"  => keihiLightBase()
+            case "keihiDark"   => keihiDarkBase()
+            case "petal"       => petalBase()
+            case "petalLight"  => petalLightBase()
             case _             => { r = 1.0f32, g = 0.0f32, b = 1.0f32 }
         }
 }

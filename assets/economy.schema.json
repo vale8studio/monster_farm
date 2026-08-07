@@ -1,0 +1,45 @@
+{
+  "//": "economy.kind.jsonの編集項目。借金は時計として置きます。",
+  "version": 1,
+  "sections": [
+    {
+      "kind": "group",
+      "title": "借金",
+      "fields": [
+        { "key": "debtStart", "label": "最初の借金", "type": "int", "min": 0, "max": 9999999,
+          "description": "返済率はこの額を基準に数えます。0 にすると最初から完済扱いです。" },
+        { "key": "interestRate", "label": "毎朝の利息", "type": "float", "min": 0, "max": 1,
+          "description": "眠るたびに残高へ掛かります。0.005 なら毎朝 0.5% ふくらみます。" },
+        { "key": "repayStep", "label": "一度に返す額", "type": "int", "min": 1, "max": 999999,
+          "description": "帳場の「へんさい する」で一度に返す額です。" }
+      ]
+    },
+    {
+      "kind": "group",
+      "title": "夜の帳場の文言",
+      "fields": [
+        { "key": "ledgerTitle", "label": "見出し", "type": "string" },
+        { "key": "ledgerSales", "label": "売上の見出し", "type": "string" },
+        { "key": "ledgerNothing", "label": "収穫ゼロの文", "type": "string" },
+        { "key": "ledgerDebt", "label": "借金の見出し", "type": "string" },
+        { "key": "ledgerRate", "label": "返済率の見出し", "type": "string" },
+        { "key": "ledgerInterest", "label": "利息の添え書き", "type": "string" },
+        { "key": "ledgerRepay", "label": "返す選択肢", "type": "string" },
+        { "key": "ledgerRepayAll", "label": "全額返す選択肢", "type": "string" },
+        { "key": "ledgerSkip", "label": "返さず寝る選択肢", "type": "string" },
+        { "key": "ledgerPaid", "label": "返した時の文", "type": "string" },
+        { "key": "ledgerTooPoor", "label": "金が無い時の文", "type": "string" },
+        { "key": "ledgerCleared", "label": "完済した時の文", "type": "string" },
+        { "key": "ledgerHint", "label": "操作案内", "type": "string" }
+      ]
+    },
+    {
+      "kind": "group",
+      "title": "店の棚",
+      "fields": [
+        { "key": "shelfLocked", "label": "未解放の札", "type": "string" },
+        { "key": "shelfLockedNote", "label": "未解放の説明", "type": "string" }
+      ]
+    }
+  ]
+}

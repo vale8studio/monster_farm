@@ -56,8 +56,43 @@
       {
         "id": "sample",
         "pattern": "assets/sample.kind.json",
-        "title": "進行と文言",
+        "title": "畑の進行と文言",
         "schema": "assets/sample.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "battle",
+        "pattern": "assets/battle.kind.json",
+        "title": "戦闘と文言",
+        "schema": "assets/battle.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "mandrake",
+        "pattern": "assets/mandrake.kind.json",
+        "title": "マンドレイク図鑑",
+        "schema": "assets/mandrake.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "shop",
+        "pattern": "assets/shop.kind.json",
+        "title": "店の品ぞろえ",
+        "schema": "assets/shop.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "economy",
+        "pattern": "assets/economy.kind.json",
+        "title": "借金と返済",
+        "schema": "assets/economy.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "controls",
+        "pattern": "assets/controls.kind.json",
+        "title": "キーの割り当て",
+        "schema": "assets/controls.schema.json",
         "role": "tuning"
       },
       {

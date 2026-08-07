@@ -20,7 +20,12 @@ mod Bake {
     def loadWorld(): World.World \ IO =
         run {
             let theme = ThemeDoc.load(ThemeDoc.path());
-            World.initial(SampleDoc.load(SampleDoc.path()),
+            World.initial({ sample = SampleDoc.load(SampleDoc.path()),
+                            battle = BattleDoc.load(BattleDoc.path()),
+                            mandrake = MandrakeDoc.load(MandrakeDoc.path()),
+                            shop = ShopDoc.load(ShopDoc.path()),
+                            economy = EconomyDoc.load(EconomyDoc.path()),
+                            controls = ControlsDoc.load(ControlsDoc.path()) },
                 theme,
                 PxSpriteDoc.load(World.spritePath()),
                 Controls.loadShader(),
@@ -54,6 +59,60 @@ mod Bake {
             |> World.workTarget
             |> World.sleep
 
+    /// 耕して種をまき、水をやった直後の場面を作る。湿った土と乾いた土の差を焼いて残す。
+    def wateredWorld(world: World.World): World.World =
+        playWorld(world) |> World.workTarget |> World.workTarget |> World.workTarget
+
+    /// 収穫待ちの区画を向いて決定し、引き抜く前の確認を出した場面を作る。
+    def confirmWorld(world: World.World): World.World =
+        World.confirm(readyWorld(world))
+
+    /// 確認から戦闘へ進み、1 ターン打ち合った場面を作る。相手の手はターン番号から
+    /// 決まるので、ここで焼ける絵も毎回同じになる。
+    def battleWorld(world: World.World): World.World =
+        World.confirm(World.confirm(confirmWorld(world)))
+
+    /// 相手を倒し切って決着の知らせを出した場面を作る。
+    def resultWorld(world: World.World): World.World =
+        let fighting = battleWorld(world);
+        World.confirm({ battle = fighting#battle |> Option.map(state -> { enemyHp = 1 | state })
+                        | fighting })
+
+    /// 手帳から店を開き、少し稼いだ状態にした場面を作る。棚の値段と
+    /// 「買える／買えない」の色分けが両方見えるだけの持ち金にしておく。
+    /// 手帳から店を開く。item が 0 なら分類の一覧のまま、1 以上ならその番目の棚へ入る。
+    def shopWorld(world: World.World, item: Int32): World.World =
+        let menu = World.toggleMenu({ gold = 1000, debt = 4000 | playWorld(world) });
+        let shelves = World.confirm(
+            List.range(0, 1) |> List.foldLeft((w, _) -> World.moveCursor(1, w), menu));
+        if (item <= 0) shelves
+        else World.confirm(List.range(0, item - 1)
+            |> List.foldLeft((w, _) -> World.moveCursor(1, w), shelves))
+
+    /// 設定画面を開いた場面を作る。
+    def settingsWorld(world: World.World): World.World =
+        World.openSettings(playWorld(world))
+
+    /// 手帳から夜の帳場を開き、今日の収穫と借金が並んだ場面を作る。
+    /// 販路を1つ買ったことにして、売上に倍率が掛かった姿を焼く。
+    def ledgerWorld(world: World.World): World.World =
+        let won = resultWorld(world);
+        let routed = { gear = Set#{"market_wholesale"} | World.confirm(won) };
+        World.confirm(List.range(0, 3)
+            |> List.foldLeft((w, _) -> World.moveCursor(1, w), World.toggleMenu(routed)))
+
+    /// 同じ種に勝ち慣れた状態で収穫待ちを調べ、熟練収穫の確認を出した場面を作る。
+    def masteredWorld(world: World.World): World.World =
+        let ripe = readyWorld(world);
+        World.confirm({ wins = Map#{"kanzo" => ripe#battleDoc#rules#masterWins} | ripe })
+
+    /// 猶予を使い切った株を夜へ送り、脱走の知らせが出た場面を作る。
+    def escapeWorld(world: World.World): World.World =
+        let doomed = readyWorld(world);
+        let overripe = { plots = doomed#plots |> List.map(p ->
+            if (p#state == World.PlotState.Ready) { daysLeft = -1 | p } else p) | doomed };
+        World.sleep(overripe) |> (w -> { phase = World.Phase.Escape | w })
+
     // ── 決定的な場面（golden） ──
 
     /// golden比較用の全場面を焼き出す入口を実行する。
@@ -70,9 +129,20 @@ mod Bake {
         let ctx = App.viewCtxOf(atlas, design());
         shoot(cfg, ctx, w0, "title")
             :: shoot(cfg, ctx, playWorld(w0), "field")
+            :: shoot(cfg, ctx, wateredWorld(w0), "watered")
             :: shoot(cfg, ctx, readyWorld(w0), "ready")
             :: shoot(cfg, ctx, barnsideWorld(w0), "barnside")
             :: shoot(cfg, ctx, World.toggleMenu(playWorld(w0)), "menu")
+            :: shoot(cfg, ctx, confirmWorld(w0), "confirm")
+            :: shoot(cfg, ctx, battleWorld(w0), "battle")
+            :: shoot(cfg, ctx, resultWorld(w0), "result")
+            :: shoot(cfg, ctx, shopWorld(w0, 0), "shop-menu")
+            :: shoot(cfg, ctx, shopWorld(w0, 1), "shop-seed")
+            :: shoot(cfg, ctx, shopWorld(w0, 5), "shop-tool")
+            :: shoot(cfg, ctx, settingsWorld(w0), "settings")
+            :: shoot(cfg, ctx, ledgerWorld(w0), "ledger")
+            :: shoot(cfg, ctx, escapeWorld(w0), "escape")
+            :: shoot(cfg, ctx, masteredWorld(w0), "mastered")
             :: Nil
 
     /// 1 場面を PNG に焼き、焼けたファイルパスを返す。

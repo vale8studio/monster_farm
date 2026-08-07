@@ -1,0 +1,35 @@
+{
+  "//": "controls.kind.jsonの編集項目。起動時のキー割り当てと、設定画面の文言です。",
+  "version": 1,
+  "sections": [
+    {
+      "kind": "group",
+      "title": "キーの割り当て",
+      "fields": [
+        { "key": "keyAct", "label": "さぎょう", "type": "string",
+          "description": "畑を耕す・まく・水をやる・引き抜くキー。Space / Enter / Escape / B / C / H / M / X から選びます。" },
+        { "key": "keyDecide", "label": "きめる", "type": "string", "description": "選択肢を決めるキー。" },
+        { "key": "keyCancel", "label": "ひきかえす", "type": "string", "description": "閉じる・引き返すキー。" },
+        { "key": "keyBook", "label": "てちょう", "type": "string", "description": "農園手帳を開くキー。" }
+      ]
+    },
+    {
+      "kind": "group",
+      "title": "設定画面の文言",
+      "fields": [
+        { "key": "settingsTitle", "label": "見出し", "type": "string" },
+        { "key": "roleAct", "label": "役割: さぎょう", "type": "string" },
+        { "key": "roleDecide", "label": "役割: きめる", "type": "string" },
+        { "key": "roleCancel", "label": "役割: ひきかえす", "type": "string" },
+        { "key": "roleBook", "label": "役割: てちょう", "type": "string" },
+        { "key": "roleMove", "label": "役割: いどう", "type": "string" },
+        { "key": "roleFixed", "label": "替えられない札", "type": "string" },
+        { "key": "settingsWaiting", "label": "キー待ちの文", "type": "string" },
+        { "key": "settingsTaken", "label": "重複した時の文", "type": "string" },
+        { "key": "settingsReserved", "label": "予約キーの文", "type": "string" },
+        { "key": "settingsChanged", "label": "変えた時の文", "type": "string" },
+        { "key": "settingsClose", "label": "閉じる選択肢", "type": "string" }
+      ]
+    }
+  ]
+}

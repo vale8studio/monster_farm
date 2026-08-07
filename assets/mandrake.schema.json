@@ -1,0 +1,18 @@
+{
+  "//": "mandrake.kind.jsonの編集項目。rows に1行足すと種が増えます。",
+  "version": 1,
+  "sections": [
+    {
+      "kind": "group",
+      "title": "図鑑",
+      "fields": [
+        {
+          "key": "rows",
+          "label": "育てられるマンドレイク",
+          "type": "list",
+          "description": "1行が1種です。seedPrice はタネ屋の値段、price は勝って収穫した時の実入り、hp と attack は引き抜いた先の強さ、sprite は収穫待ちの姿に使うドット絵の名前です。"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ dist-win/
 *.jar
 crash_report_*.txt
 .DS_Store
+__pycache__/
 debug/
 gallery/
 # 焼いた絵は git に入れない。golden は SHA256SUMS.txt だけ追跡する。

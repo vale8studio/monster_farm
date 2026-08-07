@@ -10,6 +10,9 @@ mod ViewProps {
         Depth.forRows({ back = 12, originY = 0.0,
                         rows = rows, tileSize = World.tileSize() })
 
+    /// 収穫待ちの数字を描く描画順を返す。立ち物の帯より手前。
+    def zTally(): Int32 = 40
+
     /// 立ち物の全描画要素を返す。
     pub def props(w: World.World): List[Render.PlacedItem] =
         barn(w)
@@ -120,6 +123,30 @@ mod ViewProps {
     def crops(w: World.World): List[Render.PlacedItem] =
         w#plots |> List.flatMap(p -> crop(w, p))
 
+    /// 収穫待ちの区画に、脱走までの残り夜数を数字で乗せる。0 は赤にして
+    /// 「今夜いなくなる」を知らせる。畑の上に出す印はこの数字だけ。
+    pub def tallies(atlas: FontAtlas, w: World.World): List[Render.PlacedItem] =
+        w#plots
+            |> List.filter(p -> p#state == World.PlotState.Ready)
+            |> List.flatMap(p -> {
+                let c = Grid.cellCenterOf(World.tileSize(), p#cell);
+                let last = p#daysLeft <= 0;
+                let color = if (last) w#theme#warning else w#theme#paper;
+                let blink = if (last)
+                    Float64.truncateToFloat32(0.6 + Sway.wave(w#t, 0.0, 3.0) * 0.4)
+                else 1.0f32;
+                let plateAt = { x = c#x + 1.0, y = c#y - World.tileSize() / 2.0 - 2.0 };
+                // 葉に埋もれると読めないので、小さな札を敷いてから数字を乗せる。
+                   { at = plateAt,
+                     item = Render.box({ x = 7.0, y = 9.0 },
+                         ThemeDoc.resolver(w#theme, "soilDark"), zTally())
+                         |> Render.rounded(1.0) |> Render.fade(0.7f32) }
+                :: { at = { x = plateAt#x + 1.0, y = plateAt#y + 1.0 },
+                     item = Render.textTinted(Int32.toString(Int32.max(0, p#daysLeft)),
+                         atlas, 8.0, color, zTally() + 1) |> Render.fade(blink) }
+                :: Nil
+            })
+
     /// 1 区画の作物。足元はマスの下端で、収穫待ちだけ静かに息づく。
     def crop(w: World.World, p: World.Plot): List[Render.PlacedItem] =
         let c = Grid.cellCenterOf(World.tileSize(), p#cell);
@@ -144,7 +171,9 @@ mod ViewProps {
                             |> Render.overItem(Render.fade(
                                 Float64.truncateToFloat32((glintT - 0.72) * 2.0))) :: Nil)
                 else Nil;
-                put("mandrake_ready", { x = c#x, y = c#y - 1.0 + breath * 0.6 })
+                // 引き抜くまで全身は見えない。畑に出るのは地上部（花と葉と土の盛り）だけ。
+                put(MandrakeDoc.find(p#species, w#mandrakeDoc)#art#bloom,
+                        { x = c#x, y = c#y - 1.0 + breath * 0.6 })
                     |> List.append(glint)
             }
         }
@@ -193,9 +222,9 @@ mod ViewProps {
 
     /// ドット絵 1 体を中心指定で置く。大きさは絵から測る（PxSprite.sizeOf）ので
     /// 絵を描き替えても置き位置がずれず、読めないときは色板へ倒す（fail-open）。
-    def spriteAt(w: World.World,
-                 spec: { name = String, frame = String, center = Vec2.Vec2, flipX = Bool,
-                         scale = Int32, z = Int32, fallback = Color }): List[Render.PlacedItem] =
+    pub def spriteAt(w: World.World,
+                     spec: { name = String, frame = String, center = Vec2.Vec2, flipX = Bool,
+                             scale = Int32, z = Int32, fallback = Color }): List[Render.PlacedItem] =
         let side = 12.0 * Int32.toFloat64(spec#scale);
         match PxSprite.sizeOf(w#sprites, spec#name, spec#frame, spec#scale) {
             case None =>
